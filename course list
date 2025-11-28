@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Drag and Drop Course List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        h2 {
+            color: #0066cc;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+            width: 300px;
+        }
+        li {
+            padding: 10px;
+            margin: 5px 0;
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            cursor: grab;
+        }
+        #output {
+            margin-top: 20px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Drag and Drop Courses</h2>
+
+    <ul id="courseList">
+        <li draggable="true">1. Data Structures</li>
+        <li draggable="true">2. Operating Systems</li>
+        <li draggable="true">3. Computer Networks</li>
+        <li draggable="true">4. DBMS</li>
+        <li draggable="true">5. Artificial Intelligence</li>
+    </ul>
+
+    <div id="output"></div>
+
+    <script>
+        let draggedItem = null;
+
+        const list = document.getElementById("courseList");
+        const items = list.getElementsByTagName("li");
+
+        for (let item of items) {
+            item.addEventListener("dragstart", function () {
+                draggedItem = item;
+                setTimeout(() => item.style.display = "none", 0);
+            });
+
+            item.addEventListener("dragend", function () {
+                draggedItem.style.display = "block";
+                draggedItem = null;
+                updateOrder();
+            });
+
+            item.addEventListener("dragover", function (e) {
+                e.preventDefault();
+            });
+
+            item.addEventListener("drop", function () {
+                if (draggedItem !== this) {
+                    list.insertBefore(draggedItem, this);
+                }
+            });
+        }
+
+        function updateOrder() {
+            let courses = [];
+            for (let li of list.children) {
+                courses.push(li.innerText);
+            }
+            document.getElementById("output").innerText =
+                "Updated Order: " + courses.join(", ");
+        }
+    </script>
+
+</body>
+</html>
